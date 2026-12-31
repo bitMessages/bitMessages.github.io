@@ -11,7 +11,9 @@ const languages = (read("langs.json") as unknown as string[][]).map(([code]) => 
 const mayFallBack = new Set(["and_h", "ios_h"]);
 
 test("every language in langs.json has its strings, and every strings file is listed", () => {
-  const files = readdirSync(dir).filter((f) => f.endsWith(".json") && f !== "langs.json").map((f) => f.slice(0, -5));
+  const files = readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && f !== "langs.json")
+    .map((f) => f.slice(0, -5));
   assert.deepEqual([...files].sort(), [...languages].sort());
 });
 
