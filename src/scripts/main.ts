@@ -1,6 +1,5 @@
 import { setUpTheme } from "./theme";
 import { animateShapes } from "./shapes";
-import { disablePlaceholders } from "./placeholders";
 import { setUpNavigation } from "./navigation";
 import { revealOnScroll } from "./reveal";
 import { startCodeRain } from "./code-rain";
@@ -12,7 +11,6 @@ document.documentElement.classList.add("js");
 
 setUpTheme();
 animateShapes();
-disablePlaceholders();
 setUpNavigation();
 revealOnScroll();
 startCodeRain();

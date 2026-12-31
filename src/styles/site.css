@@ -328,11 +328,6 @@ h1 {
   flex-wrap: wrap;
   margin-top: 32px;
 }
-.note {
-  font-size: 13px;
-  color: var(--muted);
-  margin-top: 12px;
-}
 
 /* store badges: drawn in the style of the official ones; swap for Apple's and Google's files before launch */
 .badge {
@@ -999,9 +994,6 @@ h1 {
 .beta .badges {
   justify-content: flex-start;
 }
-.beta .note {
-  color: rgba(255, 255, 255, 0.6);
-}
 .rows {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1330,9 +1322,6 @@ ol.how li > :not(span) {
 ol.how .btn svg {
   width: 18px;
   height: 18px;
-}
-ol.how .note {
-  margin: 0;
 }
 .card .apk {
   margin: 22px 0 0;

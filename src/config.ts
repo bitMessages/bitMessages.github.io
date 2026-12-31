@@ -18,10 +18,3 @@ export const links = {
   playStore: "https://play.google.com/store/apps/details?id=com.yet1other.bit",
   testFlight: "https://testflight.apple.com/join/V98KYF3M",
 } as const;
-
-/**
- * False while Apple reviews the first external build: the iPhone step then says
- * "Link coming soon" and its TestFlight badge does nothing.
- * Set it to true once the TestFlight link lets people in.
- */
-export const TESTFLIGHT_OPEN = false;

@@ -2,7 +2,7 @@
 import BrandIcon from "../icons/BrandIcon.astro";
 import UiIcon from "../icons/UiIcon.astro";
 import StoreBadge from "../StoreBadge.astro";
-import { links, TESTFLIGHT_OPEN } from "../../config";
+import { links } from "../../config";
 import type { Strings } from "../../i18n";
 
 interface Props {
@@ -53,14 +53,7 @@ const { t } = Astro.props;
           </li>
           <li>
             <span>{t.i2}</span>
-            <StoreBadge
-              store="testflight"
-              href={links.testFlight}
-              label={t.ios_l}
-              kicker={t.ios_s}
-              placeholder={TESTFLIGHT_OPEN ? undefined : "testflight"}
-            />
-            {!TESTFLIGHT_OPEN && <p class="note">{t.soon}</p>}
+            <StoreBadge store="testflight" href={links.testFlight} label={t.ios_l} kicker={t.ios_s} />
           </li>
         </ol>
       </div>

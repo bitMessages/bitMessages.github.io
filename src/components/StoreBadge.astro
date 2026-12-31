@@ -8,14 +8,12 @@ interface Props {
   label: string;
   /** The small line above the store name: "Join the beta on". */
   kicker: string;
-  /** Set while the link doesn't work yet: the badge then does nothing and reads as disabled. */
-  placeholder?: string;
 }
 
-const { store, href, label, kicker, placeholder } = Astro.props;
+const { store, href, label, kicker } = Astro.props;
 ---
 
-<a class="badge" href={placeholder ? "#" : href} data-placeholder={placeholder} aria-label={label}>
+<a class="badge" href={href} aria-label={label}>
   <BrandIcon name={store === "google-play" ? "googlePlay" : "apple"} fill="#fff" />
   <span>
     <small>{kicker}</small>
