@@ -1,0 +1,15 @@
+---
+// Brand logos from Simple Icons (CC0, simple-icons 16.41.0).
+import icons from "../../assets/brand-icons.json";
+
+interface Props {
+  name: keyof typeof icons;
+  fill?: string;
+}
+
+const { name, fill = "currentColor" } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" aria-hidden="true">
+  <path fill={fill} d={icons[name].path}></path>
+</svg>

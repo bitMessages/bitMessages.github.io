@@ -1,0 +1,127 @@
+---
+import BrandIcon from "../icons/BrandIcon.astro";
+import UiIcon from "../icons/UiIcon.astro";
+import Logo from "../Logo.astro";
+import { languages, pathFor, shortLabel, type Language, type Strings } from "../../i18n";
+import { links } from "../../config";
+
+interface Props {
+  t: Strings;
+  language: Language;
+}
+
+const { t, language } = Astro.props;
+const features = [
+  [t.f1, t.f1s],
+  [t.f2, t.f2s],
+  [t.f3, t.f3s],
+  [t.f4, t.f4s],
+] as const;
+---
+
+<header class="nav" id="nav">
+  <div class="pill">
+    <a class="brand" href="#top" aria-label={t.home}>
+      <Logo />
+    </a>
+    <ul class="menu" id="menu">
+      <li>
+        <button class="mi" aria-expanded="false" aria-controls="d-features">
+          {t.features} <UiIcon name="chevron" />
+        </button>
+        <div class="drop" id="d-features">
+          {features.map(([title, subtitle], step) => (
+            <a href="#tour" data-step={step}>
+              {title}
+              <small>{subtitle}</small>
+            </a>
+          ))}
+        </div>
+      </li>
+      <li>
+        <a class="mi" href="#how">
+          {t.how}
+        </a>
+      </li>
+      <li>
+        <button class="mi" aria-expanded="false" aria-controls="d-open">
+          {t.open} <UiIcon name="chevron" />
+        </button>
+        <div class="drop" id="d-open">
+          <a href={links.repo}>
+            {t.code}
+            <small>bitMessages/bitMessages</small>
+          </a>
+          <a href={links.license}>
+            {t.license}
+            <small>{t.gpl}</small>
+          </a>
+          <a href="#support">
+            {t.contribute}
+            <small>{t.contribute_s}</small>
+          </a>
+        </div>
+      </li>
+      <li>
+        <a class="mi" href="#beta">
+          {t.beta}
+        </a>
+      </li>
+      <li class="lang">
+        <button
+          class="mi"
+          aria-expanded="false"
+          aria-controls="d-lang"
+          aria-label={`${t.language}: ${language.name}`}
+        >
+          <UiIcon name="globe" />
+          <span class="lc">{shortLabel(language.code)}</span>
+          <span class="ln">{language.name}</span>
+          <UiIcon name="chevron" />
+        </button>
+        <div class="drop langs" id="d-lang">
+          {languages.map((l) => (
+            <a
+              href={pathFor(l.code)}
+              lang={l.bcp47}
+              dir={l.dir}
+              hreflang={l.bcp47}
+              data-lang={l.code}
+              aria-current={l.code === language.code ? "page" : undefined}
+            >
+              {l.name}
+            </a>
+          ))}
+        </div>
+      </li>
+    </ul>
+    <div class="actions">
+      <button
+        class="btn btn-light icon"
+        id="theme"
+        aria-label={t.to_dark}
+        data-dark={t.to_dark}
+        data-light={t.to_light}
+      >
+        <UiIcon name="moon" />
+        <UiIcon name="sun" />
+      </button>
+      <a class="btn btn-light gh" href={links.repo}>
+        <BrandIcon name="github" /> GitHub
+      </a>
+      <a class="btn btn-dark" href="#beta">
+        <span class="long">{t.join}</span>
+        <span class="short">{t.beta}</span>
+      </a>
+      <button
+        class="btn btn-light burger"
+        id="burger"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label={t.menu}
+      >
+        <UiIcon name="burger" />
+      </button>
+    </div>
+  </div>
+</header>

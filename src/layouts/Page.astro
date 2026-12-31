@@ -1,0 +1,73 @@
+---
+import "../styles/fonts.css";
+import "../styles/theme.css";
+import "../styles/site.css";
+import LineArtSymbol from "../components/LineArtSymbol.astro";
+import Header from "../components/sections/Header.astro";
+import Hero from "../components/sections/Hero.astro";
+import Ticker from "../components/sections/Ticker.astro";
+import Facts from "../components/sections/Facts.astro";
+import Tour from "../components/sections/Tour.astro";
+import Beta from "../components/sections/Beta.astro";
+import Faq from "../components/sections/Faq.astro";
+import Footer from "../components/sections/Footer.astro";
+import { DEFAULT_LANGUAGE, languageFor, languages, pathFor, stringsFor } from "../i18n";
+
+interface Props {
+  /** Our language code, as in src/i18n/langs.json. */
+  code: string;
+}
+
+const { code } = Astro.props;
+const language = languageFor(code);
+const t = stringsFor(code);
+const absolute = (path: string) => new URL(path, Astro.site).href;
+---
+
+<!doctype html>
+<html lang={language.bcp47} dir={language.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.lede} />
+    {languages.map((l) => (
+      <link rel="alternate" hreflang={l.bcp47} href={absolute(pathFor(l.code))} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={absolute(pathFor(DEFAULT_LANGUAGE))} />
+    <link rel="canonical" href={absolute(pathFor(code))} />
+    <meta name="theme-color" content="#F4F6EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#07110A" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+    <!-- Runs before the first paint so a theme picked earlier doesn't flash the other one. -->
+    <script is:inline>
+      try {
+        var saved = localStorage.getItem("bm-theme");
+        if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <LineArtSymbol />
+    <a class="skip" href="#main">
+      {t.skip}
+    </a>
+    <Header t={t} language={language} />
+    <main id="main">
+      <Hero t={t} />
+      <Ticker t={t} />
+      <Facts t={t} />
+      <Tour t={t} />
+      <Beta t={t} />
+      <Faq t={t} />
+    </main>
+    <Footer t={t} />
+    <script>
+      import "../scripts/main.ts";
+    </script>
+  </body>
+</html>

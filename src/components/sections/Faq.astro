@@ -1,0 +1,33 @@
+---
+import type { Strings, StringKey } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+const questions = Array.from({ length: 6 }, (_, i) => ({
+  question: t[`q${i + 1}` as StringKey],
+  answer: t[`a_${i + 1}` as StringKey],
+}));
+---
+
+<section class="wrap faq" id="faq">
+  <div class="faq-head rv">
+    <p class="kicker">{t.kicker_q}</p>
+    <h2>{t.faq_h}</h2>
+  </div>
+  <div class="qs">
+    {questions.map(({ question, answer }) => (
+      <details class="rv">
+        <summary>
+          {question}
+          <i aria-hidden="true" />
+        </summary>
+        <div class="a">
+          <p>{answer}</p>
+        </div>
+      </details>
+    ))}
+  </div>
+</section>

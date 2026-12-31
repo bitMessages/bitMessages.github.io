@@ -1,0 +1,33 @@
+---
+/*
+ * Sends a first-time visitor of the root page to their own language before the page is drawn.
+ * A language picked by hand in the menu wins, English included, and so does a visit from another page of the
+ * site, for browsers that block storage. Direct links such as /de/ never redirect.
+ * Nothing leaves the browser: only navigator.languages and the remembered choice are read.
+ */
+import { languages } from "../i18n";
+import { LANGUAGE_STORAGE_KEY, pickLanguage } from "../lib/language";
+
+const script = `(() => {
+  const pickLanguage = ${pickLanguage.toString()};
+  const available = ${JSON.stringify(languages.map((language) => language.code))};
+  let chosen = null;
+  try {
+    chosen = localStorage.getItem(${JSON.stringify(LANGUAGE_STORAGE_KEY)});
+  } catch {}
+  // Coming from another page of the site (where storage is blocked, the English link in the menu) means
+  // the visitor chose this page.
+  let fromSite = false;
+  try {
+    fromSite = new URL(document.referrer).origin === location.origin;
+  } catch {}
+  const code = chosen && available.includes(chosen)
+    ? (chosen === "en" ? null : chosen)
+    : fromSite
+      ? null
+      : pickLanguage(navigator.languages || [navigator.language || ""], available);
+  if (code) location.replace("/" + code + "/" + location.search + location.hash);
+})();`;
+---
+
+<script is:inline set:html={script} />

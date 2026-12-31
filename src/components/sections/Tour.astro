@@ -1,0 +1,89 @@
+---
+import LineArt from "../LineArt.astro";
+import type { Strings } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+// One step per feature, each with its own screenshot.
+const steps = [
+  { tag: t.s1t, title: t.s1h, text: t.s1p, image: "/img/s3.webp" },
+  { tag: t.s2t, title: t.s2h, text: t.s2p, image: "/img/s4.webp" },
+  { tag: t.s3t, title: t.s3h, text: t.s3p, image: "/img/s5.webp" },
+  { tag: t.s4t, title: t.s4h, text: t.s4p, image: "/img/s6.webp" },
+];
+const firstTag = steps[0]?.tag;
+---
+
+<section class="wrap tour" id="tour">
+  <div class="tour-head rv">
+    <p class="kicker">{t.kicker_app}</p>
+    <h2>{t.tour_h}</h2>
+  </div>
+  <div class="tour-grid">
+    <div class="steps">
+      {steps.map((step, i) => (
+        <article class="step" data-tag={step.tag}>
+          <span class="n">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+          <div class="inline">
+            <LineArt />
+            <div class="shot">
+              <img
+                src={step.image}
+                width="660"
+                height="1434"
+                alt={`bitMessages: ${step.tag}`}
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <!-- On wide screens this phone follows the step being read. -->
+    <div class="sticky" aria-hidden="true">
+      <div class="frame" id="frame">
+        <LineArt />
+        <span class="tag" id="tag">
+          {firstTag}
+        </span>
+        <div class="shot">
+          {steps.map((step, i) => (
+            <img
+              class={i === 0 ? "on" : undefined}
+              src={step.image}
+              width="660"
+              height="1434"
+              alt=""
+              loading={i === 0 ? undefined : "lazy"}
+            />
+          ))}
+        </div>
+        <div class="dots" id="dots">
+          {steps.map((_, i) => (
+            <i class={i === 0 ? "on" : undefined} />
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="os rv">
+    <div>
+      <strong>{t.o1h}</strong>
+      {t.o1p}
+    </div>
+    <div>
+      <strong>{t.o2h}</strong>
+      {t.o2p}
+    </div>
+    <div>
+      <strong>{t.o3h}</strong>
+      {t.o3p}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+---
+import UiIcon from "../icons/UiIcon.astro";
+import type { Strings } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="wrap facts" id="how">
+  <div class="panel p-paper rv">
+    <h2>{t.p1h}</h2>
+    <p>{t.p1p}</p>
+    <div class="route" aria-hidden="true">
+      <svg viewBox="0 0 600 150">
+        <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="20" y="20" width="66" height="116" rx="14" fill="#00FF44" stroke="#04140A"></rect>
+          <path d="M42 34h22" stroke="#04140A"></path>
+          <rect x="514" y="20" width="66" height="116" rx="14" fill="#00FF44" stroke="#04140A"></rect>
+          <path d="M536 34h22" stroke="#04140A"></path>
+          <path class="dash" d="M106 100H494" stroke-dasharray="2 14"></path>
+          <g class="hop">
+            <rect x="-26" y="-18" width="52" height="34" rx="12" style="fill:var(--surface)"></rect>
+            <path d="M-12 16l-6 10 14-10" style="fill:var(--surface)"></path>
+          </g>
+          <path
+            d="M268 56a16 16 0 0 1 4-31 22 22 0 0 1 41-8 17 17 0 0 1 20 25 13 13 0 0 1-3 14z"
+            stroke-opacity=".35"
+          ></path>
+          <path d="M262 8 342 66" stroke-width="4"></path>
+        </g>
+        <text
+          x="300"
+          y="148"
+          text-anchor="middle"
+          font-family="Flex,system-ui,sans-serif"
+          font-size="15"
+          style="fill:var(--muted)"
+        >
+          {t.noserver}
+        </text>
+      </svg>
+    </div>
+  </div>
+  <div class="panel p-dark rv">
+    <div class="txt">
+      <h2>{t.p2h}</h2>
+      <p>{t.p2p}</p>
+    </div>
+    <div class="who" aria-hidden="true">
+      <span class="no n1">{t.x1}</span>
+      <span class="no n2">{t.x2}</span>
+      <span class="no n3">{t.x3}</span>
+      <svg class="blob" viewBox="0 0 200 200">
+        <path data-morph="blob" data-r="96" d=""></path>
+      </svg>
+      <UiIcon name="bubble" class="mark" />
+      <span class="name">
+        Nora <b>#4417</b>
+      </span>
+    </div>
+  </div>
+</section>

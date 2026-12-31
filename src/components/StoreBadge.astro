@@ -1,0 +1,22 @@
+---
+import BrandIcon from "./icons/BrandIcon.astro";
+
+interface Props {
+  store: "google-play" | "testflight";
+  href: string;
+  /** What the badge does, for screen readers: "Join the Android beta on Google Play". */
+  label: string;
+  /** The small line above the store name: "Join the beta on". */
+  kicker: string;
+}
+
+const { store, href, label, kicker } = Astro.props;
+---
+
+<a class="badge" href={href} aria-label={label}>
+  <BrandIcon name={store === "google-play" ? "googlePlay" : "apple"} fill="#fff" />
+  <span>
+    <small>{kicker}</small>
+    <strong>{store === "google-play" ? "Google Play" : "TestFlight"}</strong>
+  </span>
+</a>

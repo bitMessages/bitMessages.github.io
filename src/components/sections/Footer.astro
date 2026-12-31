@@ -1,0 +1,23 @@
+---
+import Logo from "../Logo.astro";
+import { links } from "../../config";
+import type { Strings } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<footer class="wrap">
+  <nav aria-label={t.footer}>
+    <a href={links.repo}>GitHub</a>
+    <a href={links.license}>GNU GPL v3</a>
+    <a href={links.privacy}>{t.privacy}</a>
+    <a href="#beta">{t.beta}</a>
+  </nav>
+  <div class="giant" aria-hidden="true">
+    <Logo />
+  </div>
+</footer>
