@@ -1,0 +1,48 @@
+---
+import LineArt from "../LineArt.astro";
+import StoreBadge from "../StoreBadge.astro";
+import type { Strings } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero wrap" id="top">
+  <span class="eyebrow rv">
+    <svg viewBox="0 0 18 18" aria-hidden="true">
+      <path data-morph="ld" data-r="8" d=""></path>
+    </svg>
+    {t.beta} · {t.and_h} · {t.ios_h}
+  </span>
+  <h1 class="rv">{t.h1}</h1>
+  <p class="lede rv">{t.lede}</p>
+  <div class="badges rv">
+    <!-- These take the visitor to that platform's install steps further down. -->
+    <StoreBadge store="google-play" href="#join-android" label={t.play_l} kicker={t.play_s} />
+    <StoreBadge store="testflight" href="#join-iphone" label={t.ios_l} kicker={t.ios_s} />
+  </div>
+
+  <div class="stage rv" id="stage" aria-label={t.stage}>
+    <canvas data-rain="light" aria-hidden="true"></canvas>
+    <LineArt />
+    <div class="duo">
+      <div class="shot p1">
+        <img src="/img/s1.webp" width="660" height="1434" alt={t.alt1} />
+      </div>
+      <div class="shot p2">
+        <img src="/img/s2.webp" width="660" height="1434" alt={t.alt2} />
+      </div>
+    </div>
+    <svg class="waves" viewBox="-60 -40 120 80" aria-hidden="true">
+      <path d="M-6 -10Q0 0 -6 10"></path>
+      <path d="M-20 -22Q-8 0 -20 22"></path>
+      <path d="M-34 -34Q-16 0 -34 34"></path>
+      <path d="M20 -22Q8 0 20 22"></path>
+      <path d="M34 -34Q16 0 34 34"></path>
+    </svg>
+    <span class="cap">{t.cap}</span>
+  </div>
+</section>

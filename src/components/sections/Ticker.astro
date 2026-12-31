@@ -1,0 +1,27 @@
+---
+import UiIcon from "../icons/UiIcon.astro";
+import type { Strings, StringKey } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+const items = Array.from({ length: 9 }, (_, i) => t[`t${i + 1}` as StringKey]);
+---
+
+<div class="ticker" aria-label={t.ticker}>
+  <div class="track">
+    {[false, true].map((copy) => (
+      // The second copy makes the loop seamless; screen readers hear the list once.
+      <ul aria-hidden={copy ? "true" : undefined}>
+        {items.map((item) => (
+          <li>
+            {item}
+            <UiIcon name="bubble" />
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</div>

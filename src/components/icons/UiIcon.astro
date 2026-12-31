@@ -1,0 +1,66 @@
+---
+// The site's own small line icons.
+export type UiIconName = "chevron" | "burger" | "globe" | "group" | "moon" | "sun" | "bubble";
+
+interface Props {
+  name: UiIconName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const round = { "stroke-linecap": "round", "stroke-linejoin": "round" } as const;
+---
+
+{name === "chevron" && (
+  <svg class:list={["chev", className]} viewBox="0 0 10 10" aria-hidden="true">
+    <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" {...round} />
+  </svg>
+)}
+{name === "burger" && (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 8h16M4 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+  </svg>
+)}
+{name === "globe" && (
+  <svg class:list={["globe", className]} viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8" />
+    <path
+      d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+    />
+  </svg>
+)}
+{name === "group" && (
+  <svg class={className} viewBox="0 0 24 24" aria-hidden="true">
+    <path
+      d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm7 0a3 3 0 1 0 0-6M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16.5 14.6c2.6.3 4.4 2.2 5 5.4"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+  </svg>
+)}
+{name === "moon" && (
+  <svg class:list={["moon", className]} viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+  </svg>
+)}
+{name === "sun" && (
+  <svg class:list={["sun", className]} viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" />
+    <path
+      d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </svg>
+)}
+{name === "bubble" && (
+  <svg class={className} viewBox="0 0 8 7" aria-hidden="true">
+    <path d="M2 0H6V1H7V2H8V4H7V5H6V6H3V7H1V6H2V5H1V4H0V2H1V1H2Z" />
+  </svg>
+)}

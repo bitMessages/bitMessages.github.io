@@ -1,0 +1,66 @@
+/* Colours and type. Light is the default; dark follows the device unless the visitor picks a theme. */
+:root {
+  --paper: #f4f6ef;
+  --paper2: #ebefe4;
+  --paper3: #e1e7d8;
+  --surface: #fff;
+  --nav: rgba(255, 255, 255, 0.9);
+  --ink: #04140a;
+  --deep: #021307;
+  --green: #00ff44;
+  --muted: #4a5a50;
+  --line: rgba(4, 20, 10, 0.12);
+  --radius: 36px;
+  --primary: #04140a;
+  --primary-fg: #fff;
+  --primary-hover: #13301c;
+  --shadow: 0 24px 48px -20px rgba(4, 20, 10, 0.3);
+  color-scheme: light;
+  --serif: "News", Georgia, "Times New Roman", serif;
+  --sans: "Flex", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --m3-fast: 0.35s cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --m3-default: 0.5s cubic-bezier(0.38, 1.21, 0.22, 1);
+  --m3-slow: 0.65s cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --m3-fx: 0.15s cubic-bezier(0.31, 0.94, 0.34, 1);
+  --c-xs: 4px;
+  --c-sm: 8px;
+  --c-md: 12px;
+  --c-lg: 16px;
+  --c-xl: 28px;
+}
+
+:root[data-theme="dark"] {
+  --paper: #07110a;
+  --paper2: #132219;
+  --paper3: #1b2d22;
+  --surface: #0d1912;
+  --nav: rgba(13, 25, 18, 0.82);
+  --ink: #e8f0e4;
+  --muted: #93a79a;
+  --line: rgba(232, 240, 228, 0.12);
+  --primary: #00ff44;
+  --primary-fg: #04140a;
+  --primary-hover: #66ff8c;
+  --shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.75);
+  --beta-line: rgba(232, 240, 228, 0.1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #07110a;
+    --paper2: #132219;
+    --paper3: #1b2d22;
+    --surface: #0d1912;
+    --nav: rgba(13, 25, 18, 0.82);
+    --ink: #e8f0e4;
+    --muted: #93a79a;
+    --line: rgba(232, 240, 228, 0.12);
+    --primary: #00ff44;
+    --primary-fg: #04140a;
+    --primary-hover: #66ff8c;
+    --shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.75);
+    --beta-line: rgba(232, 240, 228, 0.1);
+    color-scheme: dark;
+  }
+}

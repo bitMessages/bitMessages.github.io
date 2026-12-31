@@ -1,0 +1,85 @@
+---
+import BrandIcon from "../icons/BrandIcon.astro";
+import UiIcon from "../icons/UiIcon.astro";
+import StoreBadge from "../StoreBadge.astro";
+import { links, TESTFLIGHT_OPEN } from "../../config";
+import type { Strings } from "../../i18n";
+
+interface Props {
+  t: Strings;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="wrap beta" id="beta">
+  <canvas data-rain="dark" aria-hidden="true"></canvas>
+  <div class="beta-in">
+    <div class="beta-top">
+      <h2 class="rv">{t.join}</h2>
+      <p class="lede rv">{t.beta_lede}</p>
+    </div>
+
+    <div class="rows join">
+      <div class="card rv" id="join-android">
+        <h3>{t.and_h}</h3>
+        <ol class="how">
+          <li>
+            <span>{t.a1}</span>
+            <a class="btn btn-light" href={links.testersGroup}>
+              <UiIcon name="group" /> {t.a1b}
+            </a>
+          </li>
+          <li>
+            <span>{t.a2}</span>
+            <a class="btn btn-light" href={links.playOptIn}>
+              <BrandIcon name="googlePlay" /> {t.join}
+            </a>
+          </li>
+          <li>
+            <span>{t.a3}</span>
+            <StoreBadge store="google-play" href={links.playStore} label={t.play_l} kicker={t.play_s} />
+          </li>
+        </ol>
+        <p class="apk">
+          <a href={links.apk}>{t.apk}</a>
+        </p>
+      </div>
+      <div class="card rv" id="join-iphone">
+        <h3>{t.ios_h}</h3>
+        <ol class="how">
+          <li>
+            <span>{t.i1}</span>
+          </li>
+          <li>
+            <span>{t.i2}</span>
+            <StoreBadge
+              store="testflight"
+              href={links.testFlight}
+              label={t.ios_l}
+              kicker={t.ios_s}
+              placeholder={TESTFLIGHT_OPEN ? undefined : "testflight"}
+            />
+            {!TESTFLIGHT_OPEN && <p class="note">{t.soon}</p>}
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="rows" id="support">
+      <div class="card rv">
+        <p class="repo">github.com/bitMessages/bitMessages</p>
+        <h3>{t.build_h}</h3>
+        <p>{t.build_p}</p>
+        <div class="btns">
+          <a class="btn btn-light" href={links.repo}>
+            <BrandIcon name="github" /> {t.build_b}
+          </a>
+          <a class="btn btn-ghost" href={links.issues}>
+            {t.issue}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
