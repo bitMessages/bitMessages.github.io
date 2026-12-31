@@ -5,6 +5,7 @@ import { revealOnScroll } from "./reveal";
 import { startCodeRain } from "./code-rain";
 import { driftHeroPhones } from "./hero-parallax";
 import { followTourSteps } from "./tour";
+import { rememberLanguageChoice } from "./language-choice";
 
 // The stylesheet hides what reveals on scroll only once this class is set.
 document.documentElement.classList.add("js");
@@ -16,3 +17,4 @@ revealOnScroll();
 startCodeRain();
 driftHeroPhones();
 followTourSteps();
+rememberLanguageChoice();

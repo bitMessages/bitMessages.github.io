@@ -1,6 +1,9 @@
 ---
-// English, at the root of the site.
+// English, at the root of the site. Visitors whose browser prefers another language go there first.
+import LanguageRedirect from "../components/LanguageRedirect.astro";
 import Page from "../layouts/Page.astro";
 ---
 
-<Page code="en" />
+<Page code="en">
+  <LanguageRedirect slot="head" />
+</Page>
